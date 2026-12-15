@@ -1,0 +1,32 @@
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", () => {
+  mainNav.classList.toggle("open");
+});
+
+mainNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => mainNav.classList.remove("open"));
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+document.getElementById("eventForm").addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const contact = document.getElementById("contactInfo").value.trim();
+  const type = document.getElementById("eventType").value;
+  const date = document.getElementById("eventDate").value || "Not decided";
+  const message = document.getElementById("message").value.trim();
+
+  const enquiry = `Zimverse Events Enquiry\nName: ${name}\nContact: ${contact}\nEvent: ${type}\nDate: ${date}\nDetails: ${message}`;
+  const hint = document.getElementById("formHint");
+  hint.textContent = "Enquiry details prepared. To receive real submissions, connect this form to your email, database or WhatsApp Business number.";
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(enquiry).then(() => {
+      hint.textContent = "Enquiry details copied! Connect a backend or WhatsApp number to receive submissions directly.";
+    }).catch(() => {});
+  }
+  alert("Thank you, " + name + "! Your enquiry details are ready. This demo does not send them to a server yet.");
+});
